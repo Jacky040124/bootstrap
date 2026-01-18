@@ -53,6 +53,7 @@ class FocusTrap extends Config {
   static get DefaultType() {
     return DefaultType
   }
+ // FIXME: Intercept Tab key events and proactively manage focus within the modal to prevent browser scroll.
 
   static get NAME() {
     return NAME
@@ -68,6 +69,7 @@ class FocusTrap extends Config {
       this._config.trapElement.focus()
     }
 
+    // NOTE: This logic only restores focus after it has left the trap, which can cause scroll issues. Instead, proactively prevent focus from leaving the modal on Tab/Shift-Tab.
     EventHandler.off(document, EVENT_KEY) // guard against infinite focus loop
     EventHandler.on(document, EVENT_FOCUSIN, event => this._handleFocusin(event))
     EventHandler.on(document, EVENT_KEYDOWN_TAB, event => this._handleKeydown(event))
